@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QrCodeDirectFlow.MVVM.Views.GenerateQrCodeView"
+             xmlns:vm="clr-namespace:QrCodeDirectFlow.MVVM.ViewModels"
+             x:DataType="vm:GenerateQrCodeViewModel"
+             Title="QR Code Generator">
+    <VerticalStackLayout WidthRequest="400"
+                         HeightRequest="650"
+                         VerticalOptions="Center"
+                         Spacing="10"
+                         Margin="10">
+
+        <VerticalStackLayout Spacing="5" Margin="0,10,0,20">
+
+            <Label Text="QR Code Generator"
+               FontSize="26"
+               FontAttributes="Bold"/>
+
+            <Label Text="Generate offline QR codes locally — no service, no tracking."
+               FontSize="12"
+               Opacity="0.6"/>
+            
+        </VerticalStackLayout>
+
+
+        <Entry Text="{Binding Text}"
+            Placeholder="Enter text or URL to encode..."
+            BackgroundColor="Transparent"/>
+
+
+        <Grid RowDefinitions="*,*,*"
+              RowSpacing="5"
+              Margin="10">
+
+            <Button Grid.Row="0"
+                Text="Generate"
+                IsEnabled="{Binding IsDataProvided}"
+                Command="{Binding GenerateQrCodeCommand}"/>
+
+            <Border Grid.Row="1"
+                StrokeShape="Roundrectangle 16"
+                WidthRequest="250"
+                HeightRequest="250"
+                Margin="10"
+                Stroke="#CCC"
+                HorizontalOptions="Center">
+
+                <Image x:Name="QrImage"
+                    WidthRequest="200"
+                    HeightRequest="200"
+                    IsVisible="{Binding IsQrCodeGenerated}"/>
+                
+            </Border>
+
+            <Button Grid.Row="2"
+                Text="Save"
+                IsEnabled="{Binding IsQrCodeGenerated}"
+                Command="{Binding SaveQrCodeCommand}"/>
+            
+        </Grid>
+
+        <VerticalStackLayout
+            HorizontalOptions="Center"
+            Opacity="0.6"
+            Margin="0,20,0,10"
+            Spacing="2">
+
+            <Label Text="QrCode Direct Flow"
+               FontAttributes="Bold"
+               FontSize="12"
+               HorizontalTextAlignment="Center"/>
+
+            <HorizontalStackLayout
+                Spacing="10"
+                HorizontalOptions="Center">
+
+                <Label Text="by Zergoma" FontSize="10"/>
+
+                <Label Text="•" Opacity="0.4"/>
+
+                <Label Text="Source code"
+                   FontSize="10"
+                   TextDecorations="Underline">
+                    
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding OpenRepoCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>
